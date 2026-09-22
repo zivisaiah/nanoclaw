@@ -35,21 +35,21 @@ function onecliProvider() {
 
 registerGatewayProvider('onegate', () => ({
   kind: 'onegate',
-  async contribute({ key, groupName, capabilities }): Promise<GatewayContribution> {
+  async contribute({ key, groupName, containerName, capabilities }): Promise<GatewayContribution> {
     const mode = readProxyMode();
     if (mode === 'onegate') {
       return applyOneGateContainerConfig({
         agent: key.agentGroupId,
-        containerName: `${key.agentGroupId}-${key.sessionId}`,
+        containerName,
         groupScope: key.agentGroupId,
       });
     }
     if (mode === 'direct') {
-      return applyDirectContainerConfig({ containerName: `${key.agentGroupId}-${key.sessionId}` });
+      return applyDirectContainerConfig({ containerName });
     }
     // mode === 'onecli': delegate to the upstream provider so this fork's
     // default fallback stays byte-for-byte upstream's own behavior.
-    return onecliProvider().contribute({ key, groupName, capabilities });
+    return onecliProvider().contribute({ key, groupName, containerName, capabilities });
   },
   // Held-request approvals only ever originate from the OneCLI gateway (the
   // onegate/direct paths have no such flow); delegating unconditionally is
