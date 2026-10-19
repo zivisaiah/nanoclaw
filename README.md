@@ -118,3 +118,7 @@ Upstream's, plus Python 3.8+ for `ncc` and an SSH-reachable OneGate instance for
 
 MIT, same as upstream. NanoClaw is © its contributors; see
 [nanocoai/nanoclaw](https://github.com/nanocoai/nanoclaw) for the original project.
+
+## More from the toolkit
+
+Built and maintained by [Ziv Isaiah](https://www.zivisaiah.com). The rest of the open-source tooling, covering agent security, agentic runtimes and developer utilities, is catalogued at [zivisaiah.com/projects](https://www.zivisaiah.com/projects).
