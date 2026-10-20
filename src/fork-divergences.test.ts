@@ -119,6 +119,7 @@ describe('fork divergence: OneGate proxy switch (behavioral)', () => {
   const input: GatewayProviderInput = {
     key: { installSlug: 'nanogate', agentGroupId: 'group-1', sessionId: 'session-1' },
     groupName: 'Test Group',
+    containerName: 'nanoclaw-v2-group-1-1700000000000',
     capabilities: { sharedNetworkNamespace: true, auxiliaryContainers: false } as GatewayProviderInput['capabilities'],
   };
 
